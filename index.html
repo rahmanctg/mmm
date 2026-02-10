@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #764ba2;
+            --secondary: #667eea;
+            --accent: #f093fb;
+            --dark: #2d3748;
+            --light: #f7fafc;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.8em;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(118, 75, 162, 0.9), rgba(102, 126, 234, 0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .countdown-item {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 100px;
+        }
+
+        .countdown-item .number {
+            font-size: 2.5em;
+            font-weight: 700;
+            display: block;
+        }
+
+        .countdown-item .label {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Hearts */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s ease-in infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(118, 75, 162, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            transform: rotate(-3deg);
+            transition: transform 0.3s;
+            display: block;
+        }
+
+        .photo-frame:hover img {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .photo-frame::before {
+            content: '💖';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 40px;
+            animation: bounce 2s infinite;
+            z-index: 10;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Memories Section */
+        .memories {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .memory-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .memory-card .icon {
+            font-size: 50px;
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .memory-card .content {
+            padding: 25px;
+        }
+
+        .memory-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .memory-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Message Section */
+        .message-section {
+            background: white;
+            text-align: center;
+        }
+
+        .love-letter {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            border: 2px solid rgba(118, 75, 162, 0.1);
+        }
+
+        .love-letter::before {
+            content: '“';
+            font-size: 100px;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-family: serif;
+        }
+
+        .letter-content {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #444;
+            font-style: italic;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5em;
+            color: var(--primary);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: #f8f9fa;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer-hearts {
+            font-size: 30px;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+                padding: 15px;
+            }
+            
+            .countdown-item .number {
+                font-size: 1.8em;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.8em;
+            }
+            
+            .love-letter {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 9999;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Our Story 💕</a>
+            <ul class="nav-links">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">ABOUT YOU</a></li>
+                <li><a href="#memories">MEMORIES</a></li>
+                <li><a href="#message">MSG </a></li>
+                <li><a href="#gallery">GALLERY</a></li>
+            </ul>
+            <div class="mobile-menu">☰</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-hearts" id="heartsContainer"></div>
+        <div class="hero-content">
+            <h1>Happy Birthday My Love! 🎂</h1>
+            <p class="subtitle">তোমার বিশেষ দিনটা আরও বিশেষ করে তুলতে...</p>
+            
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="number" id="days">00</span>
+                    <span class="label">দিন</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="hours">00</span>
+                    <span class="label">ঘণ্টা</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="minutes">00</span>
+                    <span class="label">মিনিট</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="seconds">00</span>
+                    <span class="label">সেকেন্ড</span>
+                </div>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.8;">তোমার পরবর্তী জন্মদিন পর্যন্ত</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">তুমি আমার জন্য কি 💖</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>প্রিয় <span class="highlight">মাইশা মুসাররাত 💖</span>,</p>
+                
+                <p>তুমি জানো কি, প্রতিটা সকাল যখন তোমার কথা মনে পড়ে, সেই দিনটা আরও সুন্দর হয়ে ওঠে। তুমি শুধু আমার প্রেমিকা নও, তুমি আমার <span class="highlight">সেরা বন্ধু</span>, আমার <span class="highlight">সাপোর্ট সিস্টেম</span>, আমার সবচেয়ে বড় <span class="highlight">প্রেরণা</span>।</p>
+                
+                <p>তোমার হাসি দেখলে আমার সব দুশ্চিন্তা উড়ে যায়। তোমার সাথে থাকা মিনিটগুলো আমার জীবনের সবচেয়ে দামি সময়। তুমি যেভাবে অন্যের কথা ভাবো, যেভাবে সবার সাথে ভালো ব্যবহার করো - সেটা আমাকে প্রতিদিন নতুন করে তোমার প্রেমে পড়তে শেখায়।</p>
+                
+                <p>আজ তোমার জন্মদিনে আমি শুধু একটাই কামনা করি - তুমি সবসময় <span class="highlight">খুশি থেকো</span>, <span class="highlight">সুস্থ থেকো</span>, আর আমার <span class="highlight">পাশেই থেকো</span>।</p>
+            </div>
+            <div class="photo-frame">
+                <!-- তোমার ফাইলের নাম অনুযায়ী -->
+                <img src="./forth.jpeg" alt="Us">
+            </div>
+        </div>
+    </section>
+
+    <!-- Memories Section -->
+    <section class="memories" id="memories">
+        <h2 class="section-title">আমাদের সুন্দর মুহূর্ত 📸</h2>
+        <div class="memory-grid">
+            <div class="memory-card">
+                <div class="icon">☕</div>
+                <div class="content">
+                    <h3>প্রথম দেখা</h3>
+                    <p>সেই দিনটার কথা মনে আছে? যখন প্রথম তোমার চোখের দিকে তাকিয়েছিলাম। সময়টা থমকে গিয়েছিল...</p>
+                </div>
+            </div>
+            <div class="memory-card">
+                <div class="icon">🎬</div>
+                <div class="content">
+                    <h3>প্রথম ডেট</h3>
+                    <p>“আমাদের প্রথম ডেটের দিন আমি খুব ভয় পেয়ে গিয়েছিলাম। বুকটা জোরে জোরে ধুকপুক করছিল, শুধু তোমার জন্যই। হাত কাঁপছিল, কথা ঠিকমতো বের হচ্ছিল না। তবুও মনের ভেতরে একটা অদ্ভুত ভালো লাগা কাজ করছিল, কারণ সামনে তুমি ছিলে।”</p>
+                </div>
+            </div>
+            <div class="memory-card">
+                <div class="icon">✈️</div>
+                <div class="content">
+                    <h3>প্রথম ভ্রমণ</h3>
+                    <p>“আমাদের প্রথম ভ্রমণ ছিল সাফা আমিনে। দূরে কোথাও যেতে না পারলেও তুমি ছিলে আমার পাশে—আর সেটাই যথেষ্ট ছিল। তাই এই ছোট্ট ভ্রমণটাই আমার কাছে সবচেয়ে সুন্দর, সবচেয়ে সেরা।”</p>
+                </div>
+            </div>
+            <div class="memory-card">
+                <div class="icon">🎁</div>
+                <div class="content">
+                    <h3>সারপ্রাইজগুলো</h3>
+                    <p>“তুমি যখন আমাকে একটু আদর করে জড়িয়ে ধরলে, আর একটা চুমু দিলে—ওটাই ছিল আমার জন্য সবচেয়ে বড় সারপ্রাইজ। সেই মুহূর্তটা আজও আমার হৃদয়ের ভেতরে রয়ে গেছে।”...</p>
+                </div>
+            </div>
+            <div class="memory-card">
+                <div class="icon">🌙</div>
+                <div class="content">
+                    <h3>রাতের কল</h3>
+                    <p>রাত ২টা বাজেও যখন ঘণ্টার পর ঘণ্টা কথা বলতাম। ঘুম আসতো না, কারণ তোমার কণ্ঠ শুনতে ভালো লাগতো...মনে আছে, যখন তুমি পটিয়ায় যেতে? তখন আমরা রাতের পর রাত কতক্ষণ কথা বলতাম। সময় কখন যে কেটে যেত, বুঝতেই পারতাম না—শুধু তোমার কণ্ঠটাই মন ভরে শুনতাম।</p>
+                </div>
+            </div>
+            <div class="memory-card">
+                <div class="icon">💪</div>
+                <div class="content">
+                    <h3>কঠিন সময়</h3>
+                    <p>যখন জীবন কঠিন ছিল, তুমি পাশে ছিলে। তোমার সাপোর্ট ছাড়া আমি এতদূর আসতে পারতাম না।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message Section -->
+    <section class="message-section" id="message">
+        <h2 class="section-title">তোমার জন্য আমার ভালোবাসা 💌</h2>
+        <div class="love-letter">
+            <div class="letter-content">
+                <p>প্রিয়,</p>
+                <br>
+                <p>কথাগুলো লিখতে বসেছি, কিন্তু কোথায় শুরু করব বুঝতে পারছি না। কারণ তুমি আমার জীবনের সবচেয়ে সুন্দর অধ্যায়।</p>
+                <br>
+                <p>তোমার জন্মদিনে আমি চাই তুমি সব স্বপ্ন পূরণ করো। তুমি যা চাও, তা যেন পাও। তুমি যেমন সবার জন্য ভালো চাও, আল্লাহ যেন তোমার জন্য সব ভালো রাখেন।</p>
+                <br>
+                <p> আজীবন তোমার পাশে থাকব। তোমার খুশিতে খুশি হব, তোমার দুঃখে দুঃখী হব। তুমি কখনো একা নও, আমি আছি তোমার সাথে।</p>
+                <br>
+                <p>শুভ জন্মদিন আমার প্রিয় মাইশা ! তুমি আমার সবকিছু! ❤️</p>
+            </div>
+            <div class="signature">
+                সবসময় তোমার,<br>
+                পরশ
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">গ্যালারি 🖼️</h2>
+        <div class="photo-gallery">
+            <!-- তোমার ফাইলের নাম অনুযায়ী -->
+            <div class="gallery-item">
+                <img src="./sec.jpeg" alt="Memory 1">
+            </div>
+            <div class="gallery-item">
+                <img src="./trd.jpeg" alt="Memory 2">
+            </div>
+            <div class="gallery-item">
+                <img src="./f.jpeg" alt="Memory 3">
+            </div>
+            <div class="gallery-item">
+                <img src="./last.jpeg" alt="Memory 4">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-hearts">💖💖💖</div>
+        <p>Made with ❤️ for মাইশা মুসাররাত</p>
+        <p>&copy; 2026 - Created by মিজানুর রহমান</p>
+        <p style="margin-top: 20px; font-size: 0.9em;">"তুমি আমার আজ, আমার আগামীকাল, আমার সবকিছু"</p>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const nextBirthday = new Date(2026, 1, 12); 
+            
+            const now = new Date();
+            const diff = nextBirthday - now;
+            
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById('days').textContent = "00";
+                document.getElementById('hours').textContent = "00";
+                document.getElementById('minutes').textContent = "00";
+                document.getElementById('seconds').textContent = "00";
+            }
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Floating Hearts Animation
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '❤️'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 7000);
+            }, 300);
+        }
+        
+        createHearts();
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Confetti on Load
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7', '#fd79a8'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 100);
+            }
+        }
+        
+        window.addEventListener('load', createConfetti);
+    </script>
+</body>
+</html>
